@@ -173,7 +173,7 @@ function describeItem(x){
   const b = x.brand && x.brand !== "Other" ? x.brand + " " : "", off = x.disc ? `, ${sayNum(x.disc)} percent off!` : ".";
   if(activeCat === "RAM") return `${b}${sayKit(x)} ${(x.ddr||"").replace("DDR","D D R ")} ${sayNum(x.spd)}, ${sayNum(x.price)} dollars${off}`;
   if(activeCat === "NVMe SSDs") return `${b}${sayCap(x.cap)} ${x.gen||""} N V M e S S D, ${sayNum(x.price)} dollars${off}`;
-  if(activeCat === "GPUs") return `${b}${x.chip||"graphics card"} ${x.vram?sayNum(x.vram)+" gig":""}, ${sayNum(x.price)} dollars${off}`;
+  if(activeCat === "GPUs"){ const vr = parseInt(String(x.vram||"").replace(/[^0-9]/g,""), 10); return `${b}${x.chip||"graphics card"} ${vr?sayNum(vr)+" gig":""}, ${sayNum(x.price)} dollars${off}`; }
   return `${b}${x.cpu||"Mini P C"} ${x.ram?sayNum(x.ram)+" gig RAM":""}, ${sayNum(x.price)} dollars${off}`;
 }
 function pikaTop(btn){ if(lastRes.length) pikaSay("Top deal in " + activeCat + ": " + describeItem(lastRes[0]), btn); }
