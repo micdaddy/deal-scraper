@@ -11,8 +11,9 @@ Get-CimInstance Win32_Process | Where-Object {
     )
 } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }
 
-if ((Test-Path $sdk) -and -not (Test-NetConnection 127.0.0.1 -Port 8090 -InformationLevel Quiet)) {
-    Start-Process $py -WorkingDirectory $sdk -ArgumentList "-m","local_sdk","ui","--port","8090","--no-browser" -WindowStyle Hidden
+$dashPort = 8090; $pf = Join-Path $HOME ".local_sdk\ports.json"; if (Test-Path $pf) { try { $dashPort = [int](Get-Content $pf -Raw | ConvertFrom-Json).dashboard.port } catch {} }
+if ((Test-Path $sdk) -and -not (Test-NetConnection 127.0.0.1 -Port $dashPort -InformationLevel Quiet)) {
+    Start-Process $py -WorkingDirectory $sdk -ArgumentList "-m","local_sdk","ui","--port","$dashPort","--no-browser" -WindowStyle Hidden
     Start-Sleep -Seconds 2
 }
 

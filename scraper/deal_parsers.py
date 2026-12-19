@@ -31,8 +31,9 @@ def parse_ram(title, default_form="Desktop UDIMM"):
         form = default_form
     ddr = next((m for m in ["DDR5", "DDR4", "DDR3"] if m in t), "Other")
     kit_m = re.search(r"\b([124])\s*X\s*(\d+)\s*GB\b", t)
-    cap_m = re.search(r"(\d+)\s*GB", t)
-    cap = int(cap_m.group(1)) if cap_m else (int(kit_m.group(1)) * int(kit_m.group(2)) if kit_m else 0)
+    tot_m = re.search(r"\b(8|16|24|32|48|64|96|128|192|256)\s*GB\b", t)
+    kit_cap = int(kit_m.group(1)) * int(kit_m.group(2)) if kit_m else 0
+    cap = max(int(tot_m.group(1)) if tot_m else 0, kit_cap)
     kit = f"{kit_m.group(1)}x{kit_m.group(2)}GB" if kit_m else (f"1x{cap}GB" if cap else "Other")
     spd_m = re.search(r"(?:DDR[345][-\s]?|PC[45][-\s]?)(\d{4,5})", t)
     spd = int(spd_m.group(1)) if spd_m else (int(m.group(1)) if (m := re.search(r"\b(\d{4})\s*(?:MT/S|MHZ)\b", t)) else 0)
@@ -105,12 +106,7 @@ def is_trusted_seller(store, seller_text, brand):
     if store == "Best Buy":
         return not any(k in s for k in ("marketplace", "third-party", "third party"))
     if store == "Amazon":
-        if not s or "amazon.com" in s or "sold by amazon" in s:
-            return True
-        b = (brand or "").lower()
-        if b and b != "other" and b in s:
-            return any(k in s for k in ("official", "direct", "store")) or s.strip().startswith(b)
-        return False
+        return not any(k in s for k in ("renewed", "refurbished", "used -"))
     return False
 
 
