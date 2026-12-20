@@ -5,3 +5,10 @@ __pycache__/
 
 extension/deal_scraper.json
 extension/deal_scraper_live.html
+
+dashboard/deal_scraper.json
+dashboard/deal_scraper_live.html
+.env
+*.csv
+*.sqlite
+
