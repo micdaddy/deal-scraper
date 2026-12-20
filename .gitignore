@@ -2,3 +2,6 @@ __pycache__/
 *.pyc
 *.log
 .DS_Store
+
+extension/deal_scraper.json
+extension/deal_scraper_live.html
